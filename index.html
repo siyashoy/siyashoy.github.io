@@ -289,7 +289,7 @@ footer{border-top:1px solid var(--bd);padding:40px 0;background:var(--alt)}
 </section>
  
 <section class="alt" id="contact">
- <div class="wrap cg">
+<div class="wrap cg" style="grid-template-columns:1fr;max-width:640px">
   <div class="rv">
    <h2>Let's connect</h2>
    <p class="sub" style="margin-bottom:0">I'm currently looking for entry-level opportunities in Data Analytics. If you're hiring, have an interesting data project, or would like to connect professionally, I'd be happy to hear from you.</p>
@@ -301,14 +301,7 @@ footer{border-top:1px solid var(--bd);padding:40px 0;background:var(--alt)}
     <a href="#contact" style="pointer-events:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Kerala, India</a>
    </div>
   </div>
-  <form class="card rv" id="form" novalidate>
-   <label>Name<input name="name" required autocomplete="name"><span class="er" data-e="name"></span></label>
-   <label>Email<input name="email" type="email" required autocomplete="email"><span class="er" data-e="email"></span></label>
-   <label>Subject<input name="subject" required><span class="er" data-e="subject"></span></label>
-   <label>Message<textarea name="message" rows="5" required></textarea><span class="er" data-e="message"></span></label>
-   <button class="btn p" type="submit" style="justify-self:start">Send message</button>
-   <div id="fs" role="status" aria-live="polite"></div>
-  </form>
+  
  </div>
 </section>
 </main>
@@ -321,13 +314,8 @@ footer{border-top:1px solid var(--bd);padding:40px 0;background:var(--alt)}
 </footer>
 <a class="btn p chat" href="#contact">Let's chat</a>
  
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
 <script>
-// EmailJS contact form configuration
-const EMAILJS_SERVICE_ID = "service_u9sezwi";
-const EMAILJS_TEMPLATE_ID = "template_p4ddhma";
-const EMAILJS_PUBLIC_KEY = "bqyPyLCoWuy501gdt";
-try { emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); } catch (e) { console.error("EmailJS initialization failed", e); }
 const CV_FILE = "Siya_Shoy_CV.pdf";
 const root=document.documentElement,$=s=>document.querySelector(s);
 try{const t=localStorage.getItem("theme");if(t)root.dataset.theme=t}catch(e){}
@@ -345,34 +333,8 @@ secs.forEach(s=>io2.observe(s));
 // reveal
 const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rv.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll(".rv").forEach(el=>rv.observe(el));
-// Contact form: send through EmailJS
-const f=$("#form"),st=$("#fs");
-f.addEventListener("submit",async e=>{
- e.preventDefault();st.textContent="";let ok=true;
- const d=Object.fromEntries(new FormData(f));
- f.querySelectorAll("[data-e]").forEach(s=>s.textContent="");
- const err=(k,m)=>{f.querySelector(`[data-e=${k}]`).textContent=m;ok=false};
- ["name","subject","message"].forEach(k=>{if(!String(d[k]||"").trim())err(k,"Please fill in this field.")});
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(d.email||"")))err("email","Enter a valid email address.");
- if(!ok)return;
- st.textContent="Sending…";
- const templateParams={
-   from_name:String(d.name).trim(),
-   from_email:String(d.email).trim(),
-   subject:String(d.subject).trim(),
-   message:String(d.message).trim(),
-   to_email:"siyashoy@gmail.com",
-   reply_to:String(d.email).trim()
- };
- try {
-   await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,templateParams);
-   st.textContent="Message sent successfully. Thank you! I'll reply soon.";
-   f.reset();
- } catch(error) {
-   console.error("EmailJS send failed:",error);
-   st.textContent="Message could not be sent. Please try again or email siyashoy@gmail.com directly.";
- }
-});
+
+ 
 </script>
 </body>
 </html>
